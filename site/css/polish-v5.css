@@ -1,0 +1,167 @@
+/* AL BARAKA V5 — usability, mobile actions, product routes and stronger controls. */
+:root {
+  --baraka-ink-strong: #24170b;
+  --baraka-brown-strong: #4b2b08;
+  --baraka-gold-strong: #c88c16;
+  --baraka-glass-line: rgba(255,255,255,.82);
+  --baraka-glass-shadow: 0 18px 48px rgba(54,36,13,.12);
+}
+
+/* The intro is a true edge-to-edge scene. More scroll distance slows the scrub. */
+.scroll-video-section { height: 650vh; height: 650svh; }
+.scroll-video-sticky { top: 0; height: 100vh; height: 100svh; min-height: 100svh; }
+.scroll-video-media { inset: 0; }
+.scroll-video-poster, .scroll-video { object-position: center center; }
+.scroll-video-copy { width: min(630px, 72%); }
+.scroll-video-copy h1 { max-width: 620px; font-size: clamp(40px, 5.35vw, 68px); letter-spacing: -.035em; }
+.scroll-video-description { max-width: 510px; font-size: 14px; font-weight: 650; color: rgba(255,255,255,.96); }
+.scroll-video-stage { font-weight: 800; color: #ffdb8b; }
+.scroll-video-actions .button { min-height: 50px; border-radius: 15px; padding-inline: 19px; font-size: 12px; }
+.scroll-video-progress { height: 4px; }
+
+/* Slightly firmer text and icons without changing the selected typefaces. */
+body { color: var(--baraka-ink-strong); font-weight: 600; }
+.section-heading h2, .about-copy h2, .product-detail-copy h1, .modal-card h2 { color: var(--baraka-ink-strong); }
+.section-heading p, .about-copy > p, .product-description, .contact-band h2 { color: #493b2b; font-weight: 600; }
+.eyebrow, .nav-link, .visit-detail strong, .product-title-row h3, .product-add, .filter-chip { font-weight: 800; }
+.detail-icon svg, .facebook-icon svg, .external-arrow svg, .phone-link svg, .map-frame svg, .mobile-order-shortcut svg, .product-view-arrow svg, .product-add svg, .product-page-top svg, .developer-inline svg, .button-arrow svg, .contact-option svg {
+  width: 19px; height: 19px; display: block; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+.detail-icon { color: #432807; background: linear-gradient(145deg, #f5e5c4, #e8d2a7); }
+.detail-icon svg { width: 20px; height: 20px; }
+
+/* Category chips are easier to scan and swipe on phones. */
+.catalog-filter-row { gap: 9px; padding-block: 3px 10px; }
+.filter-chip { min-height: 43px; display: inline-flex; align-items: center; gap: 8px; padding-inline: 15px; color: #39230a; font-size: 11px; }
+.filter-chip-mark { display: inline-grid; place-items: center; width: 22px; height: 22px; flex: 0 0 22px; border-radius: 50%; background: rgba(86,53,9,.10); color: #4b2d08; }
+.filter-chip-mark svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.filter-chip.is-active .filter-chip-mark { background: rgba(65,39,6,.13); }
+.product-grid { align-items: stretch; }
+.product-media { isolation: isolate; }
+.product-media img { display: block; aspect-ratio: 1.15 / 1; }
+.product-view-arrow { position: absolute; z-index: 2; inset-inline-end: 12px; bottom: 12px; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; background: rgba(255,253,248,.88); color: #442a08; opacity: 0; transform: translateY(5px); transition: opacity .2s ease, transform .2s ease; backdrop-filter: blur(10px); }
+.product-media:hover .product-view-arrow, .product-media:focus-visible .product-view-arrow { opacity: 1; transform: none; }
+.product-add { min-height: 40px; gap: 8px; padding: 8px 12px; border: 1px solid rgba(115,76,16,.14); border-radius: 12px; background: linear-gradient(145deg,#f8edda,#efdfbd); color: #3f2608; }
+.product-add-icon { display: inline-grid; place-items: center; }
+.product-add-icon svg { width: 16px; height: 16px; }
+.product-add-arrow { display: inline-grid; place-items: center; width: 21px; height: 21px; margin-inline-start: 2px; border-radius: 50%; background: rgba(80,48,9,.09); }
+.product-add-arrow svg { width: 13px; height: 13px; }
+
+/* Product detail has its own hash route; the catalog stays mounted behind it. */
+.product-page { min-height: calc(100svh - var(--header-height)); padding-top: calc(var(--header-height) + 34px); background: linear-gradient(180deg,#fffdf8 0%,#f4ead8 100%); }
+.product-page[hidden], #main-content[hidden] { display: none !important; }
+.product-page-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+.product-page-breadcrumb { display: inline-flex; align-items: center; gap: 9px; color: #75634d; font-size: 11px; font-weight: 700; }
+.product-page-breadcrumb strong { color: #39230a; }
+.product-page-back { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 14px; border: 1px solid rgba(113,75,18,.16); border-radius: 13px; background: rgba(255,255,255,.72); color: #432807; font: inherit; font-size: 11px; font-weight: 800; }
+.product-page-back svg { width: 17px; height: 17px; }
+.product-page-detail { grid-template-columns: minmax(0,1fr) minmax(0,.9fr); gap: clamp(26px,5vw,68px); }
+.product-page-detail .product-detail-photo { aspect-ratio: 1.08 / 1; border: 1px solid rgba(255,255,255,.9); border-radius: 28px; box-shadow: var(--baraka-glass-shadow); }
+.product-page-detail .product-detail-copy { padding: 22px 8px; }
+.product-page-detail .product-detail-copy .product-category-tag { position: static; display: inline-flex; margin-bottom: 18px; }
+.product-page-detail .product-detail-copy h1 { margin: 0 0 14px; font-size: clamp(29px,3.6vw,46px); line-height: 1.35; font-weight: 850; }
+.product-page-detail .product-detail-copy p { color: #4d3e2c; font-size: 14px; font-weight: 600; line-height: 2.1; }
+.product-page-detail .product-detail-price { font-size: 26px; font-weight: 850; }
+.product-page-detail .product-detail-actions { margin-top: 26px; }
+.product-page-active .site-header { opacity: 1 !important; visibility: visible !important; transform: none !important; pointer-events: auto; }
+.product-page-active .desktop-nav, .product-page-active .header-order-link, .product-page-active .mobile-menu-toggle { display: none !important; }
+.product-page-active .header-inner { justify-content: space-between; }
+.product-page-active .mobile-order-shortcut { display: none !important; }
+
+/* More obvious directions and map pin label; map zoom is set in site-config.js. */
+.map-frame { border-radius: 27px; }
+.map-marker-label { position: absolute; z-index: 2; top: 15px; inset-inline-start: 15px; display: inline-flex; align-items: center; gap: 9px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.92); border-radius: 15px; background: rgba(255,253,248,.92); color: #352008; box-shadow: 0 8px 25px rgba(31,23,13,.14); backdrop-filter: blur(16px); pointer-events: none; }
+.map-marker-icon { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 11px; background: #f2dfb9; color: #6b430b; }
+.map-marker-icon svg { width: 19px; height: 19px; }
+.map-marker-label > span:last-child { display: flex; flex-direction: column; gap: 1px; }
+.map-marker-label strong { font-size: 11px; font-weight: 850; }
+.map-marker-label small { color: #69553b; font-size: 9px; font-weight: 700; }
+.map-open-link { min-height: 50px; gap: 10px; padding-inline: 15px; border-radius: 16px; color: #3e2507; font-size: 11px; font-weight: 850; }
+.map-directions-icon { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 10px; background: #f0dfbd; color: #563607; }
+.map-arrow-icon { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #4e2f08; color: #fff5df; }
+.map-arrow-icon svg { width: 14px; height: 14px; }
+
+/* Compact signature: a link, not a separate oversized card. */
+.footer-brand-group { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.developer-inline { display: inline-flex; align-items: center; gap: 9px; width: fit-content; max-width: 100%; margin: 1px 0 0 68px; padding: 3px 0; border: 0; border-radius: 0; background: transparent; color: rgba(255,255,255,.78); text-decoration: none; line-height: 1.55; transition: color .2s ease,transform .2s ease; }
+.developer-inline:hover { color: #fff; transform: translateY(-1px); }
+.developer-inline-mark { display: grid; place-items: center; width: 25px; height: 25px; flex: 0 0 25px; border: 1px solid rgba(239,190,74,.32); border-radius: 50%; background: rgba(247,203,99,.10); color: #f7cf72; font: 850 11px Manrope,sans-serif; }
+.developer-inline-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.developer-inline-copy > span { font-size: 9px; font-weight: 650; }
+.developer-inline-copy strong { color: #f4c85d; font-size: 11px; font-weight: 850; }
+.developer-inline-copy small { color: rgba(255,255,255,.58); font-size: 9px; font-weight: 650; }
+.developer-inline-arrow { display: grid; place-items: center; width: 24px; height: 24px; margin-inline-start: 3px; border-radius: 8px; background: rgba(242,190,67,.12); color: #f4c85d; }
+.developer-inline-arrow svg { width: 14px; height: 14px; }
+.footer-location { margin: 0 0 0 68px; color: rgba(255,255,255,.92); font-size: 11px; font-weight: 850; letter-spacing: .01em; }
+
+/* The mobile order shortcut is only shown once the intro is completed. */
+.mobile-order-shortcut { display: none; }
+.mobile-order-shortcut[hidden] { display: none !important; }
+.modal-open .mobile-order-shortcut, .has-cart-items .mobile-order-shortcut { display: none !important; }
+
+@media (max-width: 780px) {
+  .scroll-video-section { height: 700svh; }
+  .scroll-video-sticky { top: 0; height: 100svh; min-height: 100svh; }
+  .scroll-video-layout { width: calc(100% - 34px); padding-top: max(19px, env(safe-area-inset-top)); padding-bottom: max(22px, env(safe-area-inset-bottom)); }
+  .scroll-video-copy { width: 100%; max-width: 540px; padding-block: 16px 22px; }
+  .scroll-video-copy h1 { max-width: 500px; margin-block: 13px 12px; font-size: clamp(33px,8.4vw,46px); line-height: 1.32; }
+  .scroll-video-description { max-width: 430px; margin-bottom: 10px; font-size: 12px; line-height: 1.9; }
+  .scroll-video-stages { min-height: 28px; margin-bottom: 17px; }
+  .scroll-video-stage { font-size: 10px; }
+  .scroll-video-actions { gap: 8px; }
+  .scroll-video-actions .button { min-height: 45px; padding-inline: 13px; border-radius: 13px; font-size: 10px; }
+  .scroll-video-footline { font-size: 9px; }
+  .filter-chip { min-height: 42px; padding-inline: 13px; font-size: 10px; }
+  .product-page { padding-top: calc(var(--header-height) + 20px); padding-bottom: 55px; }
+  .product-page-top { align-items: flex-start; flex-direction: column; gap: 13px; margin-bottom: 17px; }
+  .product-page-detail { grid-template-columns: 1fr; gap: 12px; }
+  .product-page-detail .product-detail-photo { aspect-ratio: 1.28 / 1; max-height: 340px; border-radius: 23px; }
+  .product-page-detail .product-detail-copy { padding: 7px 4px 20px; }
+  .product-page-detail .product-detail-copy h1 { font-size: 29px; }
+  .product-page-detail .product-detail-copy p { font-size: 12px; }
+  .map-marker-label { top: 10px; inset-inline-start: 10px; padding: 7px 9px; border-radius: 13px; }
+  .map-marker-icon { width: 28px; height: 28px; }
+  .map-marker-label strong { font-size: 10px; }
+  .map-marker-label small { font-size: 8px; }
+  .map-open-link { inset-inline-start: 10px; bottom: 10px; min-height: 47px; gap: 8px; padding-inline: 11px; border-radius: 14px; font-size: 10px; }
+  .map-directions-icon { width: 26px; height: 26px; }
+  .developer-inline { margin-inline-start: 52px; gap: 7px; padding: 3px 0; }
+  .developer-inline-mark { width: 23px; height: 23px; flex-basis: 23px; }
+  .developer-inline-copy > span { font-size: 10px; }
+  .developer-inline-copy small { font-size: 9px; }
+  .footer-location { margin-inline-start: 52px; font-size: 10px; }
+  .mobile-order-shortcut { position: fixed; z-index: 24; inset-inline: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; width: auto; max-width: 560px; margin-inline: auto; padding: 7px; border: 1px solid rgba(255,255,255,.82); border-radius: 18px; background: rgba(255,253,247,.88); box-shadow: 0 13px 36px rgba(37,26,12,.18); backdrop-filter: blur(22px) saturate(1.25); -webkit-backdrop-filter: blur(22px) saturate(1.25); }
+  .mobile-shortcut-catalog, .mobile-shortcut-order { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 43px; padding-inline: 13px; border-radius: 13px; font-family: inherit; font-size: 10px; font-weight: 850; }
+  .mobile-shortcut-catalog { flex: 1; border: 1px solid rgba(99,65,16,.16); background: rgba(255,255,255,.75); color: #4c2f09; }
+  .mobile-shortcut-order { flex: 1.15; border: 1px solid rgba(104,68,12,.12); background: linear-gradient(135deg,#f3ca69,#e9ad2d); color: #2e1d06; box-shadow: 0 5px 13px rgba(110,73,14,.12); }
+  .mobile-shortcut-order svg { width: 17px; height: 17px; stroke-width: 2.2; }
+  .has-cart-items .cart-dock { bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .footer-main { gap: 16px; }
+}
+
+@media (max-width: 390px) {
+  .scroll-video-copy h1 { font-size: 32px; }
+  .scroll-video-description { font-size: 11px; }
+  .scroll-video-actions .button { min-height: 42px; padding-inline: 10px; font-size: 9px; }
+  .mobile-shortcut-catalog, .mobile-shortcut-order { min-height: 41px; padding-inline: 10px; font-size: 9px; }
+  .developer-inline { margin-inline-start: 48px; }
+  .footer-location { margin-inline-start: 48px; font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-video-section { height: 100svh; }
+  .scroll-video-sticky { position: relative; top: 0; height: 100svh; min-height: 100svh; }
+  .scroll-video { display: none; }
+  .scroll-video-poster { opacity: 1 !important; }
+  .site-header { transition: none !important; }
+  .mobile-order-shortcut, .product-card, .developer-inline { transition: none !important; }
+}
+
+.cart-bag-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.cart-dock-button > span:last-child svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 780px) {
+  /* Keep the fixed mobile actions from covering the last product cards or footer content. */
+  body.after-intro #main-content { padding-bottom: 82px; }
+  body.after-intro .site-footer { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+}

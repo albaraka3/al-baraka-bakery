@@ -1,0 +1,17 @@
+{
+  "name": "al-baraka-bakery-site",
+  "version": "2.7.0",
+  "private": true,
+  "description": "موقع مخبز البركة - الخليل، أبو كتيلة",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview-server.mjs",
+    "cf:dev": "wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "test:worker": "node scripts/test-worker.mjs",
+    "test:site": "node scripts/test-site.mjs",
+    "test": "npm run test:worker && npm run test:site"
+  }
+}

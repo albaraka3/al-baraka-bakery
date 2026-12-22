@@ -1,0 +1,113 @@
+/* AL BARAKA V5.3 — compact developer signature, matching the bakery palette. */
+.developer-signature {
+  position: relative;
+  isolation: isolate;
+  padding: 25px 16px 27px;
+  border-top: 1px solid rgba(111, 78, 34, .09);
+  border-bottom: 1px solid rgba(111, 78, 34, .10);
+  background: linear-gradient(180deg, #fbf8f1 0%, #f8f3e9 100%);
+  color: #382817;
+  text-align: center;
+}
+
+.developer-signature-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.developer-signature-inner::before {
+  content: "";
+  width: 38px;
+  height: 2px;
+  margin-bottom: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, rgba(197, 143, 47, .25), #bd8730, rgba(197, 143, 47, .25));
+}
+
+.developer-signature-title {
+  margin: 0;
+  color: #3d2b18;
+  font-family: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
+  font-size: clamp(15px, 1.35vw, 17px);
+  font-weight: 750;
+  line-height: 1.65;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
+.developer-signature-title strong {
+  color: #986615;
+  font-weight: 850;
+}
+
+.developer-signature-role {
+  margin: 0;
+  color: #78664f;
+  font-family: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
+  font-size: 11.5px;
+  font-weight: 550;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+.developer-signature-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  margin-top: 5px;
+  padding: 4px 11px;
+  border: 1px solid rgba(166, 117, 35, .28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .48);
+  color: #825815;
+  font-family: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
+  font-size: 10.5px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.developer-signature-link svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.developer-signature-link:hover {
+  transform: translateY(-1px);
+  border-color: rgba(166, 117, 35, .52);
+  background: rgba(239, 220, 181, .42);
+  color: #553606;
+  box-shadow: 0 4px 12px rgba(70, 48, 15, .07);
+}
+
+.developer-signature-link:focus-visible {
+  outline: 2px solid #b8842e;
+  outline-offset: 3px;
+}
+
+html[dir="ltr"] .developer-signature { direction: ltr; }
+
+@media (max-width: 600px) {
+  .developer-signature { padding: 21px 16px 23px; }
+  .developer-signature-inner { gap: 3px; }
+  .developer-signature-title { max-width: 34ch; font-size: 14px; line-height: 1.7; }
+  .developer-signature-role { max-width: 36ch; font-size: 10.5px; }
+  .developer-signature-link { min-height: 31px; margin-top: 5px; padding-inline: 10px; font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .developer-signature-link { transition: none !important; }
+}

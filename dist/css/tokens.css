@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light;
+  --ink: #29251f;
+  --ink-soft: #3b332a;
+  --brown: #5a360d;
+  --brown-2: #80511a;
+  --gold: #f2b200;
+  --gold-deep: #d99b00;
+  --honey: #e3ad36;
+  --cream: #faf6ee;
+  --paper: #fffdf8;
+  --paper-2: #f2eadc;
+  --line: #e6dccb;
+  --muted: #7a7165;
+  --muted-light: #b7aa97;
+  --sage: #72785d;
+  --white: #fff;
+  --shadow: 0 22px 70px rgba(45, 32, 14, .12);
+  --shadow-soft: 0 12px 34px rgba(45, 32, 14, .08);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --container: 1240px;
+  --header-height: 82px;
+  --ease: cubic-bezier(.22,.7,.22,1);
+}

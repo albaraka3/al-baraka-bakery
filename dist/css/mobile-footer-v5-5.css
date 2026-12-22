@@ -1,0 +1,372 @@
+/* AL BARAKA V5.5 — mobile video, safe header spacing, compact product actions and one-piece footer. */
+
+/* The fixed mobile header must occupy its own visual space instead of covering the first section. */
+@media (max-width: 780px) {
+  .site-header {
+    top: env(safe-area-inset-top, 0px);
+    padding-top: 0;
+  }
+
+  .mobile-intro-panel {
+    padding-block-start: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 22px) !important;
+  }
+
+  .product-page {
+    padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 22px) !important;
+  }
+
+  #home,
+  #story,
+  #catalog,
+  #visit,
+  .product-page {
+    scroll-margin-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 14px);
+  }
+
+  .mobile-video-shell {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .mobile-intro-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #271b10;
+    outline: 0;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* No native seek bar, settings, download or fullscreen chrome: playback is started inline. */
+  .mobile-intro-video::-webkit-media-controls,
+  .mobile-intro-video::-webkit-media-controls-enclosure,
+  .mobile-intro-video::-webkit-media-controls-panel,
+  .mobile-intro-video::-webkit-media-controls-play-button,
+  .mobile-intro-video::-webkit-media-controls-start-playback-button,
+  .mobile-intro-video::-webkit-media-controls-timeline,
+  .mobile-intro-video::-webkit-media-controls-current-time-display,
+  .mobile-intro-video::-webkit-media-controls-time-remaining-display,
+  .mobile-intro-video::-webkit-media-controls-fullscreen-button,
+  .mobile-intro-video::-webkit-media-controls-overflow-button {
+    display: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  .mobile-video-card-footer {
+    justify-content: flex-start;
+  }
+
+  .mobile-video-fullscreen {
+    display: none !important;
+  }
+
+  .product-card-button-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .product-card-button-row > button {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 10px;
+  }
+
+  .product-card-button-row .product-add {
+    gap: 0;
+  }
+
+  .product-card-button-row .product-add-icon {
+    display: none !important;
+  }
+}
+
+/* One uninterrupted warm-brown footer: bakery identity, developer credit, social link and legal/home links. */
+.site-footer {
+  background: linear-gradient(118deg, #2b1c10 0%, #3a2816 52%, #2d1e11 100%) !important;
+  color: #f8efdf;
+  border-top: 1px solid rgba(235, 190, 104, .22);
+}
+
+.footer-unified {
+  padding-block: 21px 15px;
+}
+
+.footer-unified-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto;
+  align-items: center;
+  gap: clamp(18px, 3vw, 40px);
+  min-width: 0;
+}
+
+.footer-brand-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: #fff8eb;
+}
+
+.footer-brand img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  border: 1px solid rgba(239, 205, 137, .25);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .05);
+}
+
+.footer-brand > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer-brand strong {
+  color: #fff8eb;
+  font-size: 19px;
+  font-weight: 850;
+  line-height: 1.25;
+}
+
+.footer-brand small {
+  color: #dfbd7b;
+  font: 750 8px/1.2 Manrope, sans-serif;
+  letter-spacing: .16em;
+}
+
+.footer-location {
+  margin: 0;
+  color: rgba(250, 239, 218, .62);
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.footer-developer-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  text-align: center;
+}
+
+.footer-developer-group .developer-signature-title {
+  margin: 0;
+  color: rgba(255, 248, 235, .82);
+  font-family: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.65;
+}
+
+.footer-developer-group .developer-signature-title strong {
+  color: #f4ce7f;
+  font-weight: 850;
+}
+
+.footer-developer-group .developer-signature-role {
+  max-width: 44ch;
+  margin: 0;
+  color: rgba(250, 239, 218, .55);
+  font-size: 9px;
+  line-height: 1.65;
+}
+
+.footer-developer-group .developer-signature-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 27px;
+  margin-top: 3px;
+  padding: 3px 9px;
+  border: 1px solid rgba(235, 194, 114, .27);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .035);
+  color: #f3d18c;
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.footer-developer-group .developer-signature-link svg {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer-developer-group .developer-signature-link:hover {
+  border-color: rgba(246, 211, 130, .6);
+  background: rgba(245, 205, 112, .09);
+  color: #fff1cf;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-social a,
+.footer-social button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(238, 204, 145, .25);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .035);
+  color: #edcb82;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.footer-social a svg {
+  width: 17px;
+  height: 17px;
+}
+
+.footer-social a:hover,
+.footer-social button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(246, 211, 130, .58);
+  background: rgba(245, 205, 112, .1);
+}
+
+.footer-unified-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px 19px;
+  margin-top: 15px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(244, 220, 179, .12);
+  color: rgba(250, 239, 218, .58);
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.footer-copyright {
+  color: rgba(250, 239, 218, .72);
+  font: 750 9px/1.6 Manrope, sans-serif;
+  letter-spacing: .08em;
+}
+
+.footer-unified-meta a {
+  color: #f0d08c;
+  font-size: 9px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.footer-unified-meta a:hover {
+  color: #fff2cf;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Reset older split-footer treatments without changing any content or links. */
+.site-footer .footer-main,
+.site-footer .footer-bottom,
+.site-footer .developer-signature,
+.site-footer .developer-signature-inner {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 780px) {
+  .footer-unified {
+    padding-block: 20px 14px;
+  }
+
+  .footer-unified-main {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px 16px;
+  }
+
+  .footer-brand-group {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .footer-social {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .footer-developer-group {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-items: flex-start;
+    text-align: start;
+    padding-top: 11px;
+    border-top: 1px solid rgba(244, 220, 179, .10);
+  }
+
+  .footer-developer-group .developer-signature-role {
+    max-width: 100%;
+  }
+
+  .footer-unified-meta {
+    justify-content: flex-start;
+    gap: 6px 13px;
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .product-card-button-row > button {
+    min-height: 35px;
+    padding-inline: 4px;
+    font-size: 9px;
+  }
+
+  .footer-brand img {
+    width: 41px;
+    height: 41px;
+  }
+
+  .footer-brand strong {
+    font-size: 17px;
+  }
+
+  .footer-unified-meta {
+    gap: 5px 10px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-social a,
+  .footer-social button,
+  .footer-developer-group .developer-signature-link {
+    transition: none !important;
+  }
+}

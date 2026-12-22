@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body.lang-en { font-family: "Manrope", "IBM Plex Sans Arabic", Arial, sans-serif; }
+body.modal-open { overflow: hidden; }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+::selection { color: var(--ink); background: rgba(242,178,0,.38); }
+.container { width: min(var(--container), calc(100% - 64px)); margin-inline: auto; }
+.section-pad { padding-block: 112px; }
+.page-shell { overflow: clip; }
+[hidden] { display: none !important; }
+.eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--brown-2); font-size: 12px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.eyebrow-line { display: inline-block; width: 30px; height: 1px; background: var(--gold-deep); }
+.eyebrow-light { color: rgba(255,255,255,.76); }
+.eyebrow-light .eyebrow-line { background: var(--gold); }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { text-wrap: balance; }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.is-in { opacity: 1; transform: translateY(0); }
+.reveal-delay { transition-delay: .14s; }
+.lang-fade { opacity: 0; transform: translateY(5px); transition: opacity .18s ease, transform .18s ease; }
+:focus-visible { outline: 3px solid rgba(217,155,0,.8); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
